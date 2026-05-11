@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Await Example</title>
+</head>
+<body>
+
+    <h2>Async / Await Demo</h2>
+    <button onclick="displayResult()">Calculate</button>
+
+    <p id="output"></p>
+
+    <script>
+        // Asynchronous function
+        function calculateSum(a, b) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(a + b);
+                }, 2000);
+            });
+        }
+
+        // Function using async and await
+        async function displayResult() {
+            document.getElementById("output").innerHTML = "Calculating...";
+
+            let result = await calculateSum(10, 20);
+
+            document.getElementById("output").innerHTML =
+                "Sum is: " + result;
+        }
+    </script>
+
+</body>
+</html>
